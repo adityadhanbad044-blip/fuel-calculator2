@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUEL CALCULATOR & DISTANCE COVERAGE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffffff, #fff5f5, #ffe0e0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px 30px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 15px 50px rgba(255, 0, 0, 0.1), 0 0 0 1px rgba(255, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            font-size: 48px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .logo-icon:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .header h1 {
+            color: #cc0000;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            color: #ff0000;
+            font-size: 11px;
+            font-weight: 500;
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* OPTION BUTTONS */
+        .option-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .option-btn {
+            flex: 1;
+            padding: 12px 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            color: #999999;
+            text-align: center;
+        }
+
+        .option-btn.active {
+            background: linear-gradient(135deg, #cc0000, #e60000);
+            color: #ffffff;
+            border-color: #cc0000;
+            box-shadow: 0 5px 20px rgba(204, 0, 0, 0.3);
+            transform: scale(1.03);
+        }
+
+        .option-btn:hover {
+            border-color: #cc0000;
+            color: #cc0000;
+        }
+
+        .option-btn.active:hover {
+            color: #ffffff;
+        }
+
+        /* FORM CONTAINERS */
+        .form-container {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #cc0000;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .input-group label .emoji {
+            font-size: 18px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 50px 13px 16px;
+            background: #fffafa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            color: #333333;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input::placeholder {
+            color: #bbbbbb;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input:focus {
+            border-color: #cc0000;
+            box-shadow: 0 0 20px rgba(204, 0, 0, 0.1);
+            background: #fff5f5;
+        }
+
+        .input-group .unit {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #cc0000;
+            font-weight: 700;
+            font-size: 11px;
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #cc0000, #e60000);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(204, 0, 0, 0.25);
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(204, 0, 0, 0.4);
+            background: linear-gradient(135deg, #e60000, #ff1a1a);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 20px rgba(204, 0, 0, 0.3);
+        }
+
+        .calculate-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.5s ease;
+        }
+
+        .calculate-btn:active::after {
+            transform: scale(1);
+            transition: transform 0s;
+        }
+
+        .results-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px 15px;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+            border: 3px solid #d4a017;
+            box-shadow: 0 6px 20px rgba(212, 160, 23, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ffaa00, #ffd700);
+            border-radius: 2px 2px 0 0;
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        .result-card .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .result-label {
+            color: #777777;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-weight: 900;
+            font-size: 18px;
+            color: #333333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .golden-line {
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffd700, #ffaa00);
+            margin: 8px auto;
+            border-radius: 2px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #999999;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* HIGHLIGHTED DESIGNER BADGE */
+        .designer-highlight {
+            text-align: center;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .designer-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fff8e1, #fff3cd);
+            color: #b8860b;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid #d4a017;
+            box-shadow: 0 0 20px rgba(212, 160, 23, 0.4), 0 0 40px rgba(255, 215, 0, 0.2);
+            animation: glowPulse 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        .designer-badge::before {
+            content: '⭐ ';
+            font-size: 14px;
+        }
+
+        .designer-badge::after {
+            content: ' ⭐';
+            font-size: 14px;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(212, 160, 23, 0.4), 0 0 40px rgba(255, 215, 0, 0.2);
+                border-color: #d4a017;
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.4);
+                border-color: #ffd700;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 18px;
+                border-radius: 16px;
+            }
+            .header h1 {
+                font-size: 16px;
+                letter-spacing: 1.5px;
+            }
+            .logo-icon {
+                font-size: 38px;
+            }
+            .results-container {
+                gap: 10px;
+                flex-direction: column;
+            }
+            .result-card {
+                padding: 15px 10px;
+            }
+            .result-value {
+                font-size: 16px;
+            }
+            .calculate-btn {
+                font-size: 13px;
+                letter-spacing: 1.5px;
+                padding: 13px;
+            }
+            .option-btn {
+                font-size: 9px;
+                letter-spacing: 1px;
+                padding: 10px 8px;
+            }
+            .designer-badge {
+                font-size: 10px;
+                padding: 8px 15px;
+                letter-spacing: 1.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logos">
+                <span class="logo-icon">🏍️</span>
+                <span class="logo-icon">🚗</span>
+            </div>
+            <h1>FUEL CALCULATOR & DISTANCE COVERAGE</h1>
+            <p>SELECT YOUR CALCULATION MODE</p>
+        </div>
+
+        <!-- OPTION BUTTONS -->
+        <div class="option-buttons">
+            <button class="option-btn active" id="btnFuelCalc" onclick="switchTab('fuelCalc')">
+                ⛽ FUEL CALCULATOR
+            </button>
+            <button class="option-btn" id="btnDistCover" onclick="switchTab('distCover')">
+                📏 DISTANCE COVERAGE
+            </button>
+        </div>
+
+        <!-- ==================== FORM 1: FUEL CALCULATOR ==================== -->
+        <div class="form-container active" id="formFuelCalc">
+            <div class="input-group">
+                <label><span class="emoji">📏</span> ENTER DISTANCE</label>
+                <div class="input-wrapper">
+                    <input type="number" id="dist" placeholder="ENTER DISTANCE" step="any" min="0">
+                    <span class="unit">KM</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label><span class="emoji">⛽</span> ENTER MILEAGE</label>
+                <div class="input-wrapper">
+                    <input type="number" id="mileage1" placeholder="ENTER MILEAGE" step="any" min="1">
+                    <span class="unit">KMPL</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label><span class="emoji">💰</span> ENTER FUEL PRICE</label>
+                <div class="input-wrapper">
+                    <input type="number" id="fuelPrice1" placeholder="ENTER FUEL PRICE" step="any" min="0">
+                    <span class="unit">₹/L</span>
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateFuel()">
+                🔥 CALCULATE NOW
+            </button>
+
+            <!-- RESULTS -->
+            <div class="results-container">
+                <div class="result-card" id="petrolCard">
+                    <div class="icon">🛢️</div>
+                    <div class="result-label">PETROL NEEDED</div>
+                    <div class="golden-line"></div>
+                    <div class="result-value" id="petrolResult">---</div>
+                </div>
+                <div class="result-card" id="costCard1">
+                    <div class="icon">💵</div>
+                    <div class="result-label">TOTAL COST</div>
+                    <div class="golden-line"></div>
+                    <div class="result-value" id="costResult1">---</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== FORM 2: DISTANCE COVERAGE ==================== -->
+        <div class="form-container" id="formDistCover">
+            <div class="input-group">
+                <label><span class="emoji">🛢️</span> ENTER FUEL CONSUMED</label>
+                <div class="input-wrapper">
+                    <input type="number" id="fuelConsumed" placeholder="ENTER FUEL CONSUMED" step="any" min="0">
+                    <span class="unit">LITRE</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label><span class="emoji">⛽</span> ENTER MILEAGE</label>
+                <div class="input-wrapper">
+                    <input type="number" id="mileage2" placeholder="ENTER MILEAGE" step="any" min="1">
+                    <span class="unit">KMPL</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label><span class="emoji">💰</span> ENTER FUEL PRICE</label>
+                <div class="input-wrapper">
+                    <input type="number" id="fuelPrice2" placeholder="ENTER FUEL PRICE" step="any" min="0">
+                    <span class="unit">₹/L</span>
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateDistance()">
+                🔥 CALCULATE NOW
+            </button>
+
+            <!-- RESULTS -->
+            <div class="results-container">
+                <div class="result-card" id="distanceCard">
+                    <div class="icon">📏</div>
+                    <div class="result-label">TOTAL DISTANCE COVER</div>
+                    <div class="golden-line"></div>
+                    <div class="result-value" id="distanceResult">---</div>
+                </div>
+                <div class="result-card" id="costCard2">
+                    <div class="icon">💵</div>
+                    <div class="result-label">TOTAL FUEL COST</div>
+                    <div class="golden-line"></div>
+                    <div class="result-value" id="costResult2">---</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">⚡ RIDE SAFE • CALCULATE SMART ⚡</div>
+
+        <!-- HIGHLIGHTED DESIGNER CREDIT -->
+        <div class="designer-highlight">
+            <span class="designer-badge">DESIGNED BY SHUBHAM</span>
+        </div>
+    </div>
+
+    <script>
+        // TAB SWITCHING
+        function switchTab(tab) {
+            const btnFuel = document.getElementById('btnFuelCalc');
+            const btnDist = document.getElementById('btnDistCover');
+            const formFuel = document.getElementById('formFuelCalc');
+            const formDist = document.getElementById('formDistCover');
+
+            if (tab === 'fuelCalc') {
+                btnFuel.classList.add('active');
+                btnDist.classList.remove('active');
+                formFuel.classList.add('active');
+                formDist.classList.remove('active');
+                hideFuelResults();
+            } else {
+                btnDist.classList.add('active');
+                btnFuel.classList.remove('active');
+                formDist.classList.add('active');
+                formFuel.classList.remove('active');
+                hideDistanceResults();
+            }
+        }
+
+        // ==================== FUEL CALCULATOR ====================
+        function calculateFuel() {
+            const distance = parseFloat(document.getElementById('dist').value);
+            const mileage = parseFloat(document.getElementById('mileage1').value);
+            const fuelPrice = parseFloat(document.getElementById('fuelPrice1').value);
+
+            const petrolCard = document.getElementById('petrolCard');
+            const costCard1 = document.getElementById('costCard1');
+            const petrolResult = document.getElementById('petrolResult');
+            const costResult1 = document.getElementById('costResult1');
+
+            if (isNaN(distance) || isNaN(mileage) || isNaN(fuelPrice) || distance < 0 || mileage <= 0 || fuelPrice < 0) {
+                petrolCard.classList.add('show');
+                costCard1.classList.add('show');
+                petrolResult.textContent = 'INVALID';
+                petrolResult.style.color = '#ff0000';
+                costResult1.textContent = 'INVALID';
+                costResult1.style.color = '#ff0000';
+                return;
+            }
+
+            const petrolNeeded = distance / mileage;
+            const totalCost = petrolNeeded * fuelPrice;
+
+            petrolCard.classList.add('show');
+            costCard1.classList.add('show');
+            petrolResult.textContent = petrolNeeded.toFixed(2) + ' L';
+            petrolResult.style.color = '#333333';
+            costResult1.textContent = '₹' + totalCost.toFixed(2);
+            costResult1.style.color = '#333333';
+
+            animateCard(petrolCard);
+            animateCard(costCard1);
+        }
+
+        function hideFuelResults() {
+            document.getElementById('petrolCard').classList.remove('show');
+            document.getElementById('costCard1').classList.remove('show');
+        }
+
+        // ==================== DISTANCE COVERAGE ====================
+        function calculateDistance() {
+            const fuelConsumed = parseFloat(document.getElementById('fuelConsumed').value);
+            const mileage = parseFloat(document.getElementById('mileage2').value);
+            const fuelPrice = parseFloat(document.getElementById('fuelPrice2').value);
+
+            const distanceCard = document.getElementById('distanceCard');
+            const costCard2 = document.getElementById('costCard2');
+            const distanceResult = document.getElementById('distanceResult');
+            const costResult2 = document.getElementById('costResult2');
+
+            if (isNaN(fuelConsumed) || isNaN(mileage) || isNaN(fuelPrice) || fuelConsumed < 0 || mileage <= 0 || fuelPrice < 0) {
+                distanceCard.classList.add('show');
+                costCard2.classList.add('show');
+                distanceResult.textContent = 'INVALID';
+                distanceResult.style.color = '#ff0000';
+                costResult2.textContent = 'INVALID';
+                costResult2.style.color = '#ff0000';
+                return;
+            }
+
+            // FORMULA: DISTANCE = FUEL CONSUMED × MILEAGE
+            const totalDistance = fuelConsumed * mileage;
+            // TOTAL FUEL COST = FUEL CONSUMED × FUEL PRICE
+            const totalFuelCost = fuelConsumed * fuelPrice;
+
+            distanceCard.classList.add('show');
+            costCard2.classList.add('show');
+            distanceResult.textContent = totalDistance.toFixed(2) + ' KM';
+            distanceResult.style.color = '#333333';
+            costResult2.textContent = '₹' + totalFuelCost.toFixed(2);
+            costResult2.style.color = '#333333';
+
+            animateCard(distanceCard);
+            animateCard(costCard2);
+        }
+
+        function hideDistanceResults() {
+            document.getElementById('distanceCard').classList.remove('show');
+            document.getElementById('costCard2').classList.remove('show');
+        }
+
+        // ANIMATION HELPER
+        function animateCard(card) {
+            card.style.animation = 'none';
+            card.offsetHeight;
+            card.style.animation = 'fadeIn 0.5s ease-out';
+        }
+
+        // ENTER KEY SUPPORT
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                if (document.getElementById('formFuelCalc').classList.contains('active')) {
+                    calculateFuel();
+                } else {
+                    calculateDistance();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
